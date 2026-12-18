@@ -71,12 +71,24 @@ The controls you see depend on your controller configuration, firmware and reade
 
 ### Doors and readers
 
-In this example the Nova Plus entry reader accepts a face, iris or QR code.
-The serial exit reader takes a card. Choose a credential, present it and watch
-the controller's lock output before opening the door. You can also test the
-exit button, key switch and break glass.
+Each door uses one reader type for both directions.
 
-![Nova Plus entry reader, locked lobby door, serial exit reader and physical door controls](docs/images/door-controls.png)
+**Server Room** uses two Nova Plus IP readers. Present a face, iris or QR code
+at either reader and watch the controller's lock output before opening the door.
+You can also test the exit button, key switch and break glass.
+
+![Server Room with Nova Plus IP readers at both entry and exit](docs/images/door-controls.png)
+
+<details>
+<summary>See the Lobby Door with two serial card readers</summary>
+
+**Lobby Door** uses serial readers for both entry and exit. Select a card and
+tap the IN or OUT reader. The **Supervised** badge beside the door name shows
+that the controller has enabled supervision.
+
+![Supervised Lobby Door with a card selector and serial IN and OUT readers](docs/images/doors-readers.png)
+
+</details>
 
 Serial and IP readers support the implemented card/PIN flows, including Normal,
 Secure and Supervised access. Door models include EM locks, HSM120/HSM220,
@@ -92,13 +104,6 @@ download for native simulator deployments. It contains the Baidu/Syanke face/iri
 comparison libraries and deployment notes, without source or vendor SDK files.
 The Windows 6.4.0 images already carry their own face/iris libraries. Enrolment is
 excluded from both the Windows package and this SDK download.
-
-<details>
-<summary>See the supervised door, credential selectors and Windows navigation</summary>
-
-![Supervised Lobby Door with card, face, iris and QR selectors and Check for updates below Sign out](docs/images/doors-readers.png)
-
-</details>
 
 ### Pair physical readers with simulated doors
 
@@ -126,7 +131,10 @@ custom port, set `ACS_READER_PORT` in the installer's `.env` before starting.
 A port conflict fails safely and restores the previous endpoint; it does not
 silently select another random port. USB serial setup remains native-Pi only.
 
-![Physical readers setup with a connected IP reader in Face secure mode, the controller address and TCP port 1900](docs/images/physical-readers.png)
+Here the Server Room entry reader has been switched to a physical IP reader
+in Face secure mode. Both sides still use IP.
+
+![Physical readers setup with the Server Room IP reader, controller address and TCP port 1900](docs/images/physical-readers.png)
 
 | Connection | How pairing works |
 | --- | --- |
