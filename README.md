@@ -15,19 +15,34 @@ retains access decisions, PIN verification, modes, alarms and backend reporting.
 This repository distributes installers and signed automatic updates. The source
 repository stays private. **No GitHub account or GitHub token is needed.**
 
-## Version 6.3.0
+## Version 6.4.0
 
-This update adds faster virtual serial/IP credential feedback, Nova serial reader LEDs and reboot recovery, current transaction-log formats, virtual reader log transfer, and independent cabinet alarm indicators. Choose Baidu or Pixel in Controller settings; the selection persists and face/iris remain enabled. Syanke-compatible iris comparison and Aratek enrolled-template replay are included in the Windows runtime.
+**Upgrading from 6.3.0?** Keep Docker Desktop and the simulator running with
+updates unpaused. The signed update briefly restarts services. You can use
+**Check for updates** beside Sign out. Keep your original installation folder.
 
-**This release upgrades the controller once to 20261204.1 / dev / cf7118da**, for both fresh installations and existing users, including installations that completed the 6.2.0 migration. A brief restart is expected. Existing effective settings, onboarding, identity, certificates, login, MCP configuration, database records, firmware library and saved scenarios are retained. Missing configuration keys use incoming defaults. Earlier recovery firmware is preserved.
+**This update installs controller 20261216.2 / 35a53894b and selects Pixel once.**
+If your reader uses Baidu faces, select Baidu again in Controller settings after
+the upgrade or enrol Pixel templates. The update does not convert faces.
+It preserves your login, onboarding, identity, certificates, database, saved
+scenarios, MCP configuration, firmware library and other settings. New keys
+use firmware defaults.
+
+- Present Face or QR on virtual VMS readers. Test multi-factor cabinet login
+  and second-person key approval.
+- See supervised doors, disabled readers and serial reader firmware details.
+- Search controller settings, compare overrides and retain custom face thresholds.
+- Simulate management server outages affecting HTTP and RabbitMQ together.
+- Test unrecognised fingerprints and card photos. Virtual fingerprints use
+  template replay. Windows includes the face and iris comparison libraries.
 
 After the one-time upgrade, you can upload and select other compatible controller firmware normally. Both **.NET 8 and .NET 10** Core/ASP.NET runtimes remain available; the firmware's runtimeconfig selects its runtime. Ordinary firmware uploads have no approved-DLL hash/version list. Structural and platform requirements still apply; older firmware may need its saved settings when current settings reference newer dependencies.
 
 Public packages have empty onboarding credentials. Enrolment, the Excel/FAT test-case POC, racks, AgilFence, IEI/perimeter, external events and Sales Demo are excluded. Normal visual scenarios, physical readers, lift panels, Key Cabinets, diagnostics, issue recording and MCP remain included.
 
-Already installed? Keep using **Start.cmd from your original folder** and leave Docker running for signed automatic updates. Do not uninstall. **Check for updates** is beside Sign out; active tests and controller administration defer updates. New Windows users need only the installer ZIP: it includes the biometric comparison runtime. The optional ARM64 Baidu/Syanke archive is for advanced native deployments.
+**New installation?** Download only the Windows installer ZIP. It includes the biometric runtime. The ARM64 archive is an optional download for native Linux deployments.
 
-[Download and release notes](https://github.com/wernerong/acs-simulator-releases/releases/tag/windows-v6.3.0). The notes identify the exact qualified source and acceptance evidence. Software qualification does not establish new physical-reader recognition accuracy or backend acceptance.
+[Download and release notes](https://github.com/wernerong/acs-simulator-releases/releases/tag/windows-v6.4.0). The notes identify the exact qualified source and acceptance evidence. Software qualification does not establish new physical-reader recognition accuracy or backend acceptance.
 
 Verified automatic upgrades from original **5.8.0, 6.1.0 and 6.2.0** installations preserve settings, identity, database records and saved scenarios. A configured owner laptop also updated through its normal scheduled updater. Exact artifact source: `c8ab3563503285449a54816821c77cbea1a2c152`.
 
@@ -52,7 +67,7 @@ configuration is synchronized. Do not reuse another controller's identity.
 ## Explore the simulator
 
 These are **historical screenshots of version 5.6.1**, illustrating retained
-features with synthetic sample data. The 6.3.0 React interface, navigation and
+features with synthetic sample data. The 6.4.0 React interface, navigation and
 version labels can differ. Names, cards, keys and incident details are examples.
 Available devices and controls depend on your controller configuration and firmware;
 the excluded features listed above are not included in this release.
@@ -69,7 +84,7 @@ Serial and IP readers support the implemented card/PIN flows, including Normal,
 Secure and Supervised access. Door models include EM locks, HSM120/HSM220,
 sliding doors, starter doors, 120-degree turnstiles, optical gates and ABLOY EL560/EL561 handle-clutch locks. ABLOY controls distinguish outside and inside opening, bolt state and manual handle tests; graphical scenarios use the same directional mechanics.
 The controller decides access and relocking; a button press is not an access grant.
-Windows 6.3.0 includes enrolled/unrecognised face inputs and the current C#
+Windows 6.4.0 includes enrolled/unrecognised face inputs and the current C#
 face/iris comparison libraries for compatible templates. The controller retains matching
 thresholds and access decisions. Unsupported biometric formats are not simulated. Controller-directed multiple-participant and concurrent-factor workflows are supported when configured by compatible firmware. Physical reader networking/source-IP mapping requires
 separate validation on Docker hosts.
@@ -77,7 +92,7 @@ separate validation on Docker hosts.
 An optional **Linux ARM64 biometric runtime** is provided as a separate release
 download for native simulator deployments. It contains the Baidu/Syanke face/iris
 comparison libraries and deployment notes, without source or vendor SDK files.
-The Windows 6.3.0 images already carry their own face/iris libraries. Enrolment is
+The Windows 6.4.0 images already carry their own face/iris libraries. Enrolment is
 excluded from both the Windows package and this SDK download.
 
 <details>
@@ -104,7 +119,7 @@ flowchart LR
 ```
 
 **Manage > Physical readers** selects physical or simulated IP readers using
-the current controller configuration on both native Pi and Windows 6.3.0.
+the current controller configuration on both native Pi and Windows 6.4.0.
 The Windows page shows the configured host LAN address and **TCP 1900** by default.
 Use that endpoint on the reader and allow TCP 1900 through the host firewall.
 Fresh installs map host 1900 to controller 1900. Updates migrate automatically
@@ -127,7 +142,7 @@ translated.
 Physical-reader networking/source-IP mapping and USB serial transport require
 separate validation on Docker hosts. The optional ARM64 SDK download supports
 compatible native deployments; it is not a Pi installation package. Windows
-6.3.0 includes face/iris comparison libraries, but that does not establish live
+6.4.0 includes face/iris comparison libraries, but that does not establish live
 physical-reader or camera compatibility on Docker Desktop.
 
 ### Key cabinets
@@ -136,7 +151,7 @@ Choose a cardholder, request an authorized key or group, open the cabinet and
 take or return keys. Follow the on-screen visit steps and slot inventory.
 Check misplaced keys, exercise wrong-slot returns and observe controller outcomes.
 
-Version 6.3.0 retains the cabinet API detection introduced in 5.8.0. Before each visit,
+Version 6.4.0 retains the cabinet API detection introduced in 5.8.0. Before each visit,
 the simulator checks the controller's supported contract. Newer
 firmware uses controller-owned sessions; older branches retain their user/card
 API flow. Checkout, returns and two-card keys follow the detected contract.
@@ -262,7 +277,7 @@ You remain responsible for test actions and their backend effects.
 
 ### Full MCP tool catalog
 
-Public and private **Windows 6.3.0** packages both use MCP server **0.4.0** and
+Public and private **Windows 6.4.0** packages both use MCP server **0.4.0** and
 expose these **17 tools**, retaining the existing catalog.
 Older installations may show fewer tools until updated. Reconnect/refresh your
 client's tool list after updating. All names remain discoverable while writes
@@ -639,7 +654,7 @@ Your laptop must be able to reach your backend; use only an authorized test back
 
 ## Historical 5.6.x changes
 
-The following notes describe earlier releases. The current 6.3.0 version,
+The following notes describe earlier releases. The current 6.4.0 version,
 bundled controller and feature scope are listed at the top of this page.
 
 ### Version 5.6.2
@@ -761,11 +776,11 @@ Use **Delete play** to remove a saved play after named confirmation; other plays
 and run history remain. Runs continue when the browser closes, but not while
 the host sleeps.
 
-## Current 6.3.0 deployment and update guidance
+## Current 6.4.0 deployment and update guidance
 
 Both fresh installations and existing installations receiving this update use
-controller **20261204.1 / cf7118da** once. Existing effective settings take
-precedence over incoming defaults; new keys use those defaults. After this
+controller **20261216.2 / 35a53894b** and Pixel once. Other existing settings take
+precedence over incoming defaults. New keys use those defaults. After this
 one-time upgrade, manual firmware selection remains available and survives
 restart. Saved user firmware is not deleted. .NET 8 and 10 remain included.
 
@@ -774,8 +789,8 @@ Fresh Windows installations include the physical-reader bridge with host TCP
 the bridge need its one-time host setup; this does not block simulator updates.
 Physical reader source-IP mapping and connectivity require host/network validation.
 
-Original 5.8.0, 6.1.0 and 6.2.0 installations can receive 6.3.0 directly through the same
-signed public channel, including installations made from the private ZIP. Keep
+Both public and private 6.3.0 installations receive 6.4.0 through the same
+signed public channel. Keep
 Docker and the simulator running with updates unpaused, or use Check for updates.
 Active scenarios and controller administration defer updates. Offline or sleeping
 laptops catch up later. Keep using Start.cmd from the original installation folder.
@@ -794,7 +809,7 @@ installation's local data. Do not use Uninstall to upgrade.
 Standalone r4 has no automatic updater. For that legacy installation only, keep
 a backup and use the [5.8 update-enabled package](https://github.com/wernerong/acs-simulator-releases/releases/tag/windows-v5.8.0)
 once on the same Docker Desktop engine. Then keep its Start/Stop folder and leave
-it running to receive 6.3.0. Do not uninstall or remove volumes during transition.
+it running to receive 6.4.0. Do not uninstall or remove volumes during transition.
 
 This release channel is for Windows x64. Existing native Pi and Mac installs are
 not enrolled or modified. This is a test simulator, not a production access
