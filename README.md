@@ -66,19 +66,17 @@ configuration is synchronized. Do not reuse another controller's identity.
 
 ## Explore the simulator
 
-These are **historical screenshots of version 5.6.1**, illustrating retained
-features with synthetic sample data. The 6.4.0 React interface, navigation and
-version labels can differ. Names, cards, keys and incident details are examples.
-Available devices and controls depend on your controller configuration and firmware;
-the excluded features listed above are not included in this release.
+These screenshots show **Windows 6.4.0** with sample devices, people and events.
+The controls you see depend on your controller configuration, firmware and reader mode.
 
 ### Doors and readers
 
-Choose a configured door, select a database card and tap its IN or OUT reader.
-Watch the controller's lock output and reader status, then move the simulated
-door contact. Test exit requests, key switches, break glass and wiring faults.
+In this example the Nova Plus entry reader accepts a face, iris or QR code.
+The serial exit reader takes a card. Choose a credential, present it and watch
+the controller's lock output before opening the door. You can also test the
+exit button, key switch and break glass.
 
-![Door controls with IN and OUT readers, key switch, exit request and break glass](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/door-controls.png)
+![Nova Plus entry reader, locked lobby door, serial exit reader and physical door controls](docs/images/door-controls.png)
 
 Serial and IP readers support the implemented card/PIN flows, including Normal,
 Secure and Supervised access. Door models include EM locks, HSM120/HSM220,
@@ -96,16 +94,16 @@ The Windows 6.4.0 images already carry their own face/iris libraries. Enrolment 
 excluded from both the Windows package and this SDK download.
 
 <details>
-<summary>See the dashboard and navigation</summary>
+<summary>See the supervised door, credential selectors and Windows navigation</summary>
 
-![Dashboard with configured doors, card selection, grouped navigation and simulator version](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/doors-readers.png)
+![Supervised Lobby Door with card, face, iris and QR selectors and Check for updates below Sign out](docs/images/doors-readers.png)
 
 </details>
 
 ### Pair physical readers with simulated doors
 
-On native Raspberry Pi deployments, a compatible physical ACS reader can replace
-a virtual reader while the simulator continues modelling the DDM, door movement,
+A compatible physical IP reader can replace a virtual reader while the
+simulator continues modelling the DDM, door movement,
 contacts and lock feedback. Real card taps or supported biometric scans follow
 the controller's normal credential verification, access decisions and backend
 reporting. Transactions and live logs remain visible beside the simulated door
@@ -128,10 +126,12 @@ custom port, set `ACS_READER_PORT` in the installer's `.env` before starting.
 A port conflict fails safely and restores the previous endpoint; it does not
 silently select another random port. USB serial setup remains native-Pi only.
 
+![Physical readers setup with a connected IP reader in Face secure mode, the controller address and TCP port 1900](docs/images/physical-readers.png)
+
 | Connection | How pairing works |
 | --- | --- |
 | IP reader | Connects directly to the controller's configured TCP listener. The reader's source IP identifies its configured IN/OUT role; virtual inputs for that reader are disabled while physical mode is selected. |
-| RS422 serial reader | Connects through a USB-to-RS422 converter and the simulator's serial bridge. Physical mode replaces all virtual readers on the selected bus and forwards the actual reader protocol. |
+| RS422 serial reader (native Pi only) | Connects through a USB-to-RS422 converter and the simulator's serial bridge. Physical mode replaces all virtual readers on the selected bus and forwards the actual reader protocol. |
 
 Physical IP-reader face and iris operation has been confirmed on the native Pi
 with compatible templates and downloaded enrollments. Serial hardware acceptance
@@ -158,7 +158,7 @@ API flow. Checkout, returns and two-card keys follow the detected contract.
 Expired or mismatched sessions require a new card tap, without silently retrying
 through the older API. Changing controller firmware also requires a fresh visit.
 
-![Key cabinet with sample key slots, cardholder selection and take or return controls](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/key-cabinet.png)
+![Key cabinet with sample key slots, cardholder selection and take or return controls](docs/images/key-cabinet.png)
 
 ### Inputs, alarms and connection faults
 
@@ -166,17 +166,21 @@ Select an LSDI input and switch between normal, event, cut wire and short circui
 Operate DOR relay outputs. Test mains failure, battery state, supply voltage,
 controller tamper and configured DDM fire inputs.
 
-![SIO input terminals and relay outputs with event and wiring-fault controls](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/inputs-relays.png)
+![SIO input board with the loading bay sensor selected and an active emergency input](docs/images/inputs-relays.png)
 
-Connections supports timed outages for boards, reader buses, individual serial
-or IP readers, and the backend. Restore communications and watch recovery.
+Choose **Connections → Management server** to interrupt HTTP and RabbitMQ
+together. Set a recovery time or choose **Restore now** to reconnect early.
+You can also test an individual reader, a serial bus or a board.
+
+![Management server selected in Connections with a 60-second recovery timer and manual restore](docs/images/connections.png)
+
 Resetting a physical input does **not** clear a controller-latched alarm.
 Optional browser sound is a test aid, not a safety siren.
 
 <details>
 <summary>See power and controller tamper controls</summary>
 
-![Power supply, battery state and independent controller tamper inputs](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/power-tamper.png)
+![Power supply, battery state and independent controller tamper inputs](docs/images/power-tamper.png)
 
 </details>
 
@@ -191,7 +195,7 @@ sequentially. Plays continue when the browser closes while the host remains awak
 <details>
 <summary>See the scenario builder and a two-door test play</summary>
 
-![Scenario builder with a break-in and recovery sequence mapped to two demo doors](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/scenarios.png)
+![Two overlapping door sequences with separate wait times, a shared finish and a timeline](docs/images/scenarios.png)
 
 </details>
 
@@ -203,7 +207,7 @@ and evidence, then download a developer ZIP. Recordings retain the selected door
 or cabinet context plus shared input/connection evidence across navigation;
 they do not record every other door and cabinet automatically.
 
-![Issue report with expected behavior, observations, recorded steps and developer ZIP download](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/issue-report.png)
+![Issue report with expected behavior, observations, recorded steps and developer ZIP download](docs/images/issue-report.png)
 
 No built-in AI, automatic upload or automatic replay. Review reports and original
 logs before sharing: device identifiers and your own notes may still be sensitive.
@@ -221,10 +225,26 @@ logs before sharing: device identifiers and your own notes may still be sensitiv
 | MCP integration | Discover inspection tools and configured physical controls from an MCP-compatible client. Optional, disabled by default; owner-enabled writes share one dedicated token. |
 | Traceability | See the simulator version beside Sign out and the separate installed controller firmware version. |
 
+### Controller settings
+
+Use **Overrides** to check which values differ from the base file. The
+**Biometric matching** panel shows which face and iris providers are active.
+Choose the face provider that matches the enrolled templates. Applying a
+change restarts the controller.
+
+![Controller settings showing resolved values, Pixel selected and Syanke iris matching active](docs/images/controller-settings.png)
+
+<details>
+<summary>See the lift reader and floor indicators</summary>
+
+![Lift panel with four floors enabled and a cardholder ready to present a credential](docs/images/lift-panel.png)
+
+</details>
+
 <details>
 <summary>See Diagnostics and original log downloads</summary>
 
-![Diagnostics log library with file dates, download range and ZIP download](https://raw.githubusercontent.com/wernerong/acs-simulator-releases/main/docs/images/diagnostics.png)
+![Diagnostics log library with file dates, download range and ZIP download](docs/images/diagnostics.png)
 
 </details>
 
